@@ -1,6 +1,7 @@
 # `symlink`: create (and delete) symlinks in a cross-platform manner
 
 [![Build Status](https://gitlab.com/chris-morgan/symlink/badges/master/build.svg)](https://gitlab.com/chris-morgan/symlink/commits/master)
+[![Windows build status](https://ci.appveyor.com/api/projects/status/ac11k8qljgfl74vs/branch/master?svg=true)](https://ci.appveyor.com/project/chris-morgan/symlink/branch/master)
 
 Rust’s standard library exposes platform-specific ways to create symlinks:
 
