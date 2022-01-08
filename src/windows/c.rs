@@ -1,7 +1,7 @@
-// These are copied from libstd/sys/windows/c.rs out of necessity.
-// Note that I *can’t* use the winapi crate only, apparently, as it curiously lacks
-// REPARSE_DATA_BUFFER and MAXIMUM_REPARSE_DATA_BUFFER_SIZE (at 0.2.8, anyway). So I just threw in
-// the towel and decided not to use kernel32-sys and winapi at all.
+// These were copied from libstd/sys/windows/c.rs out of necessity; and even five years after I
+// first wrote this crate, I’m amused to note winapi 0.3.9 still lacks REPARSE_DATA_BUFFER, though
+// it’s picked up MAXIMUM_REPARSE_DATA_BUFFER_SIZE since 0.2.8, the other thing that was missing.
+// Anyway, I just threw in the towel and decided not to use kernel32-sys and winapi at all.
 
 #![allow(non_snake_case, non_camel_case_types)]
 
