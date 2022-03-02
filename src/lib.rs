@@ -69,7 +69,7 @@ mod internal {
 /// does not exist or cannot be read.
 #[inline]
 pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
-    internal::symlink_auto(original.as_ref(), link.as_ref())
+    internal::symlink_auto(original, link)
 }
 
 /// Create a symlink to a file.
@@ -91,7 +91,7 @@ pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io:
 /// [fow]: https://en.wikipedia.org/wiki/A_Fish_Out_of_Water_(book)
 #[inline]
 pub fn symlink_file<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
-    internal::symlink_file(original.as_ref(), link.as_ref())
+    internal::symlink_file(original, link)
 }
 
 /// Create a symlink to a directory.
@@ -113,7 +113,7 @@ pub fn symlink_file<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io:
 /// [fow]: https://en.wikipedia.org/wiki/A_Fish_Out_of_Water_(book)
 #[inline]
 pub fn symlink_dir<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
-    internal::symlink_dir(original.as_ref(), link.as_ref())
+    internal::symlink_dir(original, link)
 }
 
 /// Remove a symlink (non-preferred way).
