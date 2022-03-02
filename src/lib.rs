@@ -47,6 +47,8 @@ mod internal {
 
 /// Create a symlink (non-preferred way).
 ///
+/// The `link` path will be created as a symbolic link pointing to the `original` path.
+///
 /// On Windows, file and directory symlinks are created by distinct methods; to cope with that,
 /// this function checks whether the destination is a file or a folder and creates the appropriate
 /// type of symlink based on that result. Therefore, if the destination does not exist or if you do
@@ -66,11 +68,13 @@ mod internal {
 /// An error will be returned if the symlink cannot be created, or—on Windows—if the destination
 /// does not exist or cannot be read.
 #[inline]
-pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Result<()> {
-    internal::symlink_auto(src.as_ref(), dst.as_ref())
+pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
+    internal::symlink_auto(original.as_ref(), link.as_ref())
 }
 
 /// Create a symlink to a file.
+///
+/// The `link` path will be created as a symbolic link pointing to the `original` path.
 ///
 /// On Windows, this is equivalent to [`std::os::windows::fs::symlink_file`]. If you call it with a
 /// directory as the destination, [something may happen; you never know what][fow].
@@ -86,11 +90,13 @@ pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Resul
 ///
 /// [fow]: https://en.wikipedia.org/wiki/A_Fish_Out_of_Water_(book)
 #[inline]
-pub fn symlink_file<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Result<()> {
-    internal::symlink_file(src.as_ref(), dst.as_ref())
+pub fn symlink_file<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
+    internal::symlink_file(original.as_ref(), link.as_ref())
 }
 
 /// Create a symlink to a directory.
+///
+/// The `link` path will be created as a symbolic link pointing to the `original` path.
 ///
 /// On Windows, this is equivalent to [`std::os::windows::fs::symlink_dir`]. If you call it with a
 /// directory as the destination, [something may happen; you never know what][fow].
@@ -106,8 +112,8 @@ pub fn symlink_file<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Resul
 ///
 /// [fow]: https://en.wikipedia.org/wiki/A_Fish_Out_of_Water_(book)
 #[inline]
-pub fn symlink_dir<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Result<()> {
-    internal::symlink_dir(src.as_ref(), dst.as_ref())
+pub fn symlink_dir<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
+    internal::symlink_dir(original.as_ref(), link.as_ref())
 }
 
 /// Remove a symlink (non-preferred way).

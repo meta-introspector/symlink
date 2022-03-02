@@ -12,11 +12,11 @@ use std::ptr;
 mod c;
 
 #[inline]
-pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Result<()> {
-    if fs::metadata(src.as_ref())?.is_dir() {
-        symlink_dir(src.as_ref(), dst.as_ref())
+pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
+    if fs::metadata(original.as_ref())?.is_dir() {
+        symlink_dir(original.as_ref(), link.as_ref())
     } else {
-        symlink_file(src.as_ref(), dst.as_ref())
+        symlink_file(original.as_ref(), link.as_ref())
     }
 }
 

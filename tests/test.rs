@@ -15,7 +15,7 @@ fn test_symlink_file() {
     let temp = temp_dir();
     let file_path = temp.join("symlink-crate-test-file");
     let symlink_path = temp.join("symlink-crate-test-file-symlink");
-    test_file_symlink(&file_path, &symlink_path, |src, dst| symlink_file(src, dst));
+    test_file_symlink(&file_path, &symlink_path, |original, link| symlink_file(original, link));
 }
 
 #[test]
@@ -23,7 +23,7 @@ fn test_symlink_auto_file() {
     let temp = temp_dir();
     let file_path = temp.join("symlink-crate-test-auto-file");
     let symlink_path = temp.join("symlink-crate-test-auto-file-symlink");
-    test_file_symlink(&file_path, &symlink_path, |src, dst| symlink_auto(src, dst));
+    test_file_symlink(&file_path, &symlink_path, |original, link| symlink_auto(original, link));
 }
 
 #[test]
@@ -31,7 +31,7 @@ fn test_symlink_dir() {
     let temp = temp_dir();
     let dir_path = temp.join("symlink-crate-test-dir");
     let symlink_path = temp.join("symlink-crate-test-dir-symlink");
-    test_dir_symlink(&dir_path, &symlink_path, |src, dst| symlink_dir(src, dst));
+    test_dir_symlink(&dir_path, &symlink_path, |original, link| symlink_dir(original, link));
 }
 
 #[test]
@@ -39,7 +39,7 @@ fn test_symlink_auto_dir() {
     let temp = temp_dir();
     let dir_path = temp.join("symlink-crate-test-auto-dir");
     let symlink_path = temp.join("symlink-crate-test-auto-dir-symlink");
-    test_dir_symlink(&dir_path, &symlink_path, |src, dst| symlink_auto(src, dst));
+    test_dir_symlink(&dir_path, &symlink_path, |original, link| symlink_auto(original, link));
 }
 
 fn test_file_symlink<F>(file_path: &Path, symlink_path: &Path, create_symlink: F)

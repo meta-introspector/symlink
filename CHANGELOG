@@ -15,7 +15,7 @@ Completely backwards-compatible, but I think it’s time to declare it 1.0.0 rat
   Well, that was five years ago. For four and a half it has been able to.
 
 • I adjusted some stylistic conventions in code and comments throughout.
-  Things like links in the documentation, for example.
+  Things like links in the documentation, for example, and parameter names.
 
 • I have removed all mentions of Redox, including in cfg(target_os = "redox").
   This used to be necessary, but in mid-2019 Redox became unix-family <https://github.com/rust-lang/rust/pull/60547>.
