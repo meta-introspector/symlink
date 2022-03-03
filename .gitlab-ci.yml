@@ -5,7 +5,7 @@ before_script:
   - rustc --version
   - cargo --version
 
-.job_template: &common
+.job_template:
   script:
     - cargo test --verbose --jobs 1 --release
   cache:
@@ -13,14 +13,21 @@ before_script:
       - target/
       - cargo/
 
-test:stable:
-  <<: *common
+test:linux:
+  extends:
+    - .job_template
   image: "scorpil/rust:stable"
 
-test:beta:
-  <<: *common
-  image: "scorpil/rust:beta"
+test:macos:
+  extends:
+    - .job_template
+  tags:
+    - shared-macos-amd64
 
-test:nightly:
-  <<: *common
-  image: "scorpil/rust:nightly"
+test:windows:
+  extends:
+    - .job_template
+  tags:
+    - shared-windows
+    - windows
+    - windows-1809
