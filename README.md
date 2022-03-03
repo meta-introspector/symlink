@@ -73,4 +73,4 @@ On Windows only there is some unavoidable unsafe code in `remove_symlink_auto` t
 [Blue Oak Model License 1.0.0](https://blueoakcouncil.org/license/1.0.0), the
 [MIT License](https://opensource.org/licenses/MIT) and the
 [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0), at your choice.
-See [COPYRIGHT](COPYRIGHT) for details.
+See [COPYING](COPYING) for details.
