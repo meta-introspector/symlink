@@ -8,8 +8,6 @@
 // unless I suppress those, but suppressing those ones alone is messy, and suppressing all harmful,
 // so I’m just leaving it at spurious square brackets being left in the output.
 
-// It’s generally nicer to produce an empty crate on unsupported platforms than to explode.
-
 use std::fs;
 use std::io;
 use std::path::Path;
