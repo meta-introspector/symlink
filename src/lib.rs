@@ -60,7 +60,9 @@ mod internal {
 ///
 /// Because this is slightly less efficient and more hazardous on Windows, you should prefer to use
 /// [`symlink_file`] or [`symlink_dir`] instead. Only use this if you don’t know or care whether
-/// the destination is a file or a directory (but even then, you do need to know that it exists).
+/// the destination is a file or a directory (but even then, you do need to know that it exists,
+/// and that it won’t change, there being an inherent [time-of-check to time-of-use
+/// vulnerability](https://en.wikipedia.org/wiki/Time-of-check_to_time-of-use)).
 ///
 /// # Errors
 ///
@@ -125,7 +127,8 @@ pub fn symlink_dir<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::
 /// Because this is slightly less efficient on Windows, you should prefer to use
 /// [`remove_symlink_file`] or [`remove_symlink_dir`] instead. Only use this if you don’t know or
 /// care whether the destination is a file or a directory (but even then, you do need to know that
-/// it exists).
+/// it exists; and remember that this approach has an unavoidable [time-of-check to time-of-use
+/// weakness](https://en.wikipedia.org/wiki/Time-of-check_to_time-of-use)).
 ///
 /// # Errors
 ///
