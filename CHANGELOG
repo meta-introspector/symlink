@@ -3,6 +3,10 @@ symlink 1.0.0 (unreleased)
 
 Completely backwards-compatible, but I think it’s time to declare it 1.0.0 rather than releasing this as 0.1.1.
 
+• symlink_auto now handles relative links properly on Windows.
+  Previously, it would calculate the link relative to the working directory rather than the link directory.
+  This can reasonably be considered a bug fix. Any program that it breaks was doing silly things.
+
 • All functions are now available on all platforms.
   Before, cfg(not(any(target_os = "redox", unix, windows))) platforms got an empty crate.
   Now, the functions will fall back to std::fs::soft_link and std::fs::remove_file on other platforms,

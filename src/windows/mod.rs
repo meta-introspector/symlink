@@ -11,11 +11,30 @@ use std::ptr;
 
 mod c;
 
+#[inline]
 pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
-    if fs::metadata(original.as_ref())?.is_dir() {
-        symlink_dir(original.as_ref(), link.as_ref())
+    symlink_auto_inner(original.as_ref(), link.as_ref())
+}
+
+fn symlink_auto_inner(original: &Path, link: &Path) -> io::Result<()> {
+    let temp;
+    let resolved_target = if original.is_relative() {
+        // In creating a link from C:\path\to\link to ..\for\original,
+        // the resolved target is C:\path\for\original, and that’s what we need to check.
+        temp = link.parent()
+            .ok_or_else(|| io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "symlink_auto: relative target given, but the link path is a root"
+            ))?
+            .join(original);
+        &temp
     } else {
-        symlink_file(original.as_ref(), link.as_ref())
+        original
+    };
+    if fs::metadata(resolved_target)?.is_dir() {
+        symlink_dir(original, link)
+    } else {
+        symlink_file(original, link)
     }
 }
 

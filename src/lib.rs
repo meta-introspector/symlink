@@ -48,9 +48,10 @@ mod internal {
 /// The `link` path will be created as a symbolic link pointing to the `original` path.
 ///
 /// On Windows, file and directory symlinks are created by distinct methods; to cope with that,
-/// this function checks whether the destination is a file or a folder and creates the appropriate
-/// type of symlink based on that result. Therefore, if the destination does not exist or if you do
-/// not have permission to fetch its metadata, this will return an error on Windows.
+/// this function checks whether `original` (which incidentally could be a path relative to `link`)
+/// is a file or a folder and creates the appropriate type of symlink based on that result.
+/// Therefore, if the destination does not exist or if you do not have permission to fetch its
+/// metadata, this will return an error on Windows.
 ///
 /// On other platforms there is no distinction, so this isn’t magic: it’s precisely equivalent to
 /// calling [`std::os::unix::fs::symlink`] or [`std::fs::soft_link`].
