@@ -8,3 +8,4 @@ keywords = ["file", "fs"]
 categories = ["filesystem"]
 repository = "https://git.chrismorgan.info/symlink"
 exclude = [".gitignore", ".gitlab-ci.yml", "appveyor.yml"]
+rust-version = "1.64"

@@ -61,10 +61,6 @@ Note that despite the suggestions matching certain approaches for `symlink_auto`
 
 **Concerning `remove_*`**: I guess what’s done with the other three functions will guide what’s done with these three.
 
-## Unsafe code in this library
-
-On Windows only there is some unavoidable unsafe code in `remove_symlink_auto` to determine whether a symlink is a file symlink or a directory symlink, because this detail is not exposed in a stable function in the standard library.
-
 ## Colophon
 
 **Authorship:** [Chris Morgan](https://chrismorgan.info/) is the author and maintainer of this library.
