@@ -10,3 +10,6 @@ repository = "https://git.chrismorgan.info/symlink"
 exclude = [".gitignore", ".gitlab-ci.yml", "appveyor.yml"]
 rust-version = "1.64"
 edition = "2021"
+
+[dev-dependencies]
+tempfile = "3.3.0"
