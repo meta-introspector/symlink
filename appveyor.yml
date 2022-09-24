@@ -1,18 +1,14 @@
 environment:
   matrix:
     - TARGET: i686-pc-windows-gnu
-      RUST_VERSION: stable
+      RUST_VERSION: 1.64.0
     - TARGET: x86_64-pc-windows-gnu
-      RUST_VERSION: stable
+      RUST_VERSION: 1.64.0
 
     - TARGET: i686-pc-windows-msvc
-      RUST_VERSION: stable
+      RUST_VERSION: 1.64.0
     - TARGET: x86_64-pc-windows-msvc
-      RUST_VERSION: stable
-
-    # And for good measure, a nightly build (I think one’ll do)
-    - TARGET: x86_64-pc-windows-msvc
-      RUST_VERSION: nightly
+      RUST_VERSION: 1.64.0
 
 install:
   - ps: >-

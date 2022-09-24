@@ -16,7 +16,7 @@ before_script:
 test:linux:
   extends:
     - .job_template
-  image: "scorpil/rust:stable"
+  image: "rust:1.64.0"
 
 test:macos:
   extends:
@@ -31,3 +31,7 @@ test:windows:
     - shared-windows
     - windows
     - windows-1809
+  before_script:
+    - curl -sSf -o rustup-init.exe https://win.rustup.rs/
+    - rustup-init.exe -y --default-host %TARGET% --default-toolchain %RUST_VERSION%
+    - set PATH=%PATH%;%USERPROFILE%\.cargo\bin
