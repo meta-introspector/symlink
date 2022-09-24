@@ -13,21 +13,75 @@ use std::io;
 use std::path::Path;
 
 #[cfg(windows)]
-#[path = "windows/mod.rs"]
-mod internal;
+mod internal {
+    pub use std::os::windows::fs::{symlink_file, symlink_dir};
+    pub use std::fs::remove_dir as remove_symlink_dir;
+    use std::fs;
+    use std::io;
+    use std::os::windows::fs::FileTypeExt;
+    use std::path::Path;
 
-#[cfg(not(windows))]
+    #[inline]
+    pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
+        symlink_auto_inner(original.as_ref(), link.as_ref())
+    }
+
+    fn symlink_auto_inner(original: &Path, link: &Path) -> io::Result<()> {
+        let temp;
+        let resolved_target = if original.is_relative() {
+            // In creating a link from C:\path\to\link to ..\for\original,
+            // the resolved target is C:\path\for\original, and that’s what we need to check.
+            temp = link.parent()
+                .ok_or_else(|| io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    "symlink_auto: relative target given, but the link path is a root"
+                ))?
+                .join(original);
+            &temp
+        } else {
+            original
+        };
+        if fs::metadata(resolved_target)?.is_dir() {
+            symlink_dir(original, link)
+        } else {
+            symlink_file(original, link)
+        }
+    }
+
+    #[inline]
+    pub fn remove_symlink_auto<P: AsRef<Path>>(path: P) -> io::Result<()> {
+        remove_symlink_auto_inner(path.as_ref())
+    }
+
+    fn remove_symlink_auto_inner(path: &Path) -> io::Result<()> {
+        let file_type = path.symlink_metadata()?.file_type();
+        if file_type.is_symlink_dir() {
+            fs::remove_dir(path)
+        } else if file_type.is_symlink_file() {
+            fs::remove_file(path)
+        } else {
+            Err(io::Error::new(io::ErrorKind::InvalidInput, "path is not a symlink"))
+        }
+    }
+}
+
+#[cfg(unix)]
 mod internal {
     pub use std::fs::remove_file as remove_symlink_dir;
     pub use std::fs::remove_file as remove_symlink_auto;
     // Look, frankly, std::fs::soft_link and std::os::unix::fs::symlink call the same function,
-    // so this probably whole separate mod probably isn’t even warranted.
-    // But deprecated blah blah blah so I decided to use the std::os one anyway.
-    #[cfg(unix)]
+    // so this whole separate mod for cfg(unix) probably isn’t even warranted.
+    // But deprecated blah blah blah so I decided to use the std::os form anyway.
+    // See what a fine, upstanding citizen I am.
     pub use std::os::unix::fs::{symlink as symlink_auto,
                                 symlink as symlink_file,
                                 symlink as symlink_dir};
-    #[cfg(not(unix))]
+}
+
+#[cfg(not(any(windows, unix)))]
+mod internal {
+    pub use std::fs::remove_file as remove_symlink_dir;
+    pub use std::fs::remove_file as remove_symlink_auto;
     // The compiler claims that std::fs::soft_link has been “replaced with
     // std::os::unix::fs::symlink and std::os::windows::fs::{symlink_file, symlink_dir}”
     // (rustc nightly 2021-12-26 deprecation warning message), but although that was true enough
