@@ -11,7 +11,6 @@ use std::ptr;
 
 mod c;
 
-#[inline]
 pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io::Result<()> {
     if fs::metadata(original.as_ref())?.is_dir() {
         symlink_dir(original.as_ref(), link.as_ref())
@@ -20,7 +19,6 @@ pub fn symlink_auto<P: AsRef<Path>, Q: AsRef<Path>>(original: P, link: Q) -> io:
     }
 }
 
-#[inline]
 pub fn remove_symlink_auto<P: AsRef<Path>>(path: P) -> io::Result<()> {
     // Ideally we’d be able to do fs::metadata(path.as_ref())?.file_type().{is_symlink_dir,
     // is_symlink}() or similar, but the standard library doesn’t expose that; really, we care
