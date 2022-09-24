@@ -4,7 +4,6 @@ use std::io;
 use std::io::prelude::*;
 use std::path::Path;
 
-extern crate symlink;
 use symlink::{symlink_auto, symlink_file, symlink_dir, remove_symlink_file, remove_symlink_dir};
 
 const TEST_FILE_CONTENTS: &'static [u8] =
