@@ -1,7 +1,7 @@
-symlink 1.0.0 (unreleased)
+symlink 0.1.1 (unreleased)
 ==========================
 
-Completely backwards-compatible, but I think it’s time to declare it 1.0.0 rather than releasing this as 0.1.1.
+Backwards-compatible with 0.1.0. A good refresh after five years of progress.
 
 • symlink_auto now handles relative links properly on Windows.
   Previously, it would calculate the link relative to the working directory rather than the link directory.
@@ -29,4 +29,6 @@ Completely backwards-compatible, but I think it’s time to declare it 1.0.0 rat
 symlink 0.1.0 (2017-01-27)
 ==========================
 
-initial release
+Initial release.
+Should have a minimum supported Rust version of 1.13.0.
+(This could be reduced to 1.0.0, and 1.1.0 for tests, with little effort.)
