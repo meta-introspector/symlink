@@ -1,3 +1,14 @@
+symlink 1.0.0 (unreleased)
+==========================
+
+Time to call this stable.
+
+• Replaced raw Windows API calls with std::os::windows::fs::FileTypeExt methods stabilised in Rust 1.64.
+  This crate now contains no unsafe code.
+
+• Minimum supported Rust version boosted from 1.13 to 1.64.
+  (If you need a lower MSRV, use symlink 0.1.1 instead, which is otherwise identical.)
+
 symlink 0.1.1 (unreleased)
 ==========================
 
